@@ -1,7 +1,7 @@
 const CONFIG = {
-  CSV_URL: "",              // Google Sheets > Dosya > Web'de yayınla > CSV linki. Boşsa mock veri yüklenir.
-  FORM_URL: "https://docs.google.com/forms/",   // Hoca kayıt Google Forms linki
-  WHATSAPP_NUMBER: "905550000000"               // Aracı WhatsApp numarası (başında + olmadan)
+  CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ41KtsYCa_fjSoR5ktyaF-tJIki9FrUWBPi45d4-qhcm19BZBolPBzwzSu6367rZTZEKNj57vXXS0/pub?output=csv",              // Google Sheets > Dosya > Web'de yayınla > CSV linki. Boşsa mock veri yüklenir.
+  FORM_URL: "https://forms.gle/aXK8mYA4FTLrX2rW7",   // Hoca kayıt Google Forms linki
+  WHATSAPP_NUMBER: "905373420161"               // Aracı WhatsApp numarası (başında + olmadan)
 };
 
 const MOCK_CSV = `ID,Cinsiyet,Sehir,Ilce,Uzmanlik,Calisma_Sekli,Ozet,Tarih
