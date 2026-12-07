@@ -3,20 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1117">
-<meta name="description" content="Kur'an kursları için anonim hoca havuzu. Hocaların iletişim bilgileri gizli tutulur.">
-<title>Anonim Hoca Havuzu</title>
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="Kur'an kursları için güvenilir hoca havuzu. Hafızlık, 4-6 yaş, tecvid ve Arapça alanlarında hoca profillerini inceleyin.">
+<title>Hoca Havuzu — Kur'an Kursları İstihdam Vitrini</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <h1>Anonim Hoca Havuzu</h1>
-  <p>Kur'an kursları için hoca profilleri. Kimlik ve iletişim bilgileri gizlidir; uygun profili seçip bize iletişim talebi gönderin.</p>
-</header>
+<div class="hero-wrap">
+  <nav class="topbar" aria-label="Üst bar">
+    <span class="brand"><span class="brand-dot"></span>Hoca Havuzu</span>
+    <button id="pwaBtn" class="btn-ghost" type="button">Ana Ekrana Ekle</button>
+  </nav>
 
-<main>
+  <header class="hero">
+    <span class="eyebrow">Kur'an Kursları İstihdam Vitrini</span>
+    <h1>Kursunuz için doğru hocayı hızlıca bulun.</h1>
+    <p class="lead">Hafızlık, 4-6 yaş, tecvid ve Arapça alanlarında görev arayan hocaları şehir ve çalışma şekline göre inceleyin; tek tıkla WhatsApp üzerinden iletişim talep edin.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#havuz">Hocaları İncele</a>
+      <a id="heroForm" class="btn-secondary" href="#" target="_blank" rel="noopener">+ Hoca Kaydı Ekle</a>
+    </div>
+    <ol class="steps" aria-label="Nasıl çalışır">
+      <li><strong>1. Filtrele</strong><span>Şehir, uzmanlık ve çalışma şekline göre seç.</span></li>
+      <li><strong>2. Talep Et</strong><span>WhatsApp'tan hoca kodunu bize ilet.</span></li>
+      <li><strong>3. Eşleşin</strong><span>Karşılıklı onayla doğrudan görüşün.</span></li>
+    </ol>
+  </header>
+</div>
+
+<main id="havuz">
   <section class="filters" aria-label="Filtreler">
-    <input id="q" type="search" placeholder="Ara: ilçe, uzmanlık, özet…" aria-label="Ara">
+    <input id="q" type="search" placeholder="Ara: isim, ilçe, uzmanlık, özet…" aria-label="Ara">
     <div class="row">
       <select id="fGender" aria-label="Cinsiyet">
         <option value="">Cinsiyet: Tümü</option>
@@ -42,11 +59,24 @@
 </main>
 
 <footer>
-  <p>Hocaların iletişim bilgileri gizli tutulur, sadece karşılıklı onayla paylaşılır.</p>
+  <p>Hocaların telefon bilgileri gizli tutulur, sadece karşılıklı onayla paylaşılır.</p>
   <a id="manage" href="#" target="_blank" rel="noopener">Kaydımı Güncelle / Kaldır</a>
 </footer>
 
 <a id="fab" class="fab" href="#" target="_blank" rel="noopener">+ Hoca Kaydı Ekle</a>
+
+<dialog id="pwaDialog" class="dialog">
+  <div class="dialog-head">
+    <strong>Ana Ekrana Ekle</strong>
+    <button id="pwaClose" class="btn-close" type="button" aria-label="Kapat">✕</button>
+  </div>
+  <ol class="pwa-steps">
+    <li>① Bu siteyi Safari'de (veya varsayılan tarayıcınızda) açın. (Instagram, Facebook, X gibi uygulama içi tarayıcılar kuruluma izin vermez.)</li>
+    <li>② Paylaş butonuna dokunun (iPhone'da altta, iPad'de sağ üstte yukarı oklu kare).</li>
+    <li>③ "Ana Ekrana Ekle" seçeneğini seçin.</li>
+    <li>④ "Web Uygulaması Olarak Aç" seçeneğinin açık olduğundan emin olun, ardından "Ekle"ye dokunun.</li>
+  </ol>
+</dialog>
 
 <script src="app.js"></script>
 </body>

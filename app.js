@@ -1,18 +1,18 @@
 const CONFIG = {
-  CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ41KtsYCa_fjSoR5ktyaF-tJIki9FrUWBPi45d4-qhcm19BZBolPBzwzSu6367rZTZEKNj57vXXS0/pub?output=csv",              // Google Sheets > Dosya > Web'de yayınla > CSV linki. Boşsa mock veri yüklenir.
-  FORM_URL: "https://forms.gle/aXK8mYA4FTLrX2rW7",   // Hoca kayıt Google Forms linki
-  WHATSAPP_NUMBER: "905373420161"               // Aracı WhatsApp numarası (başında + olmadan)
+  CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ41KtsYCa_fjSoR5ktyaF-tJIki9FrUWBPi45d4-qhcm19BZBolPBzwzSu6367rZTZEKNj57vXXS0/pub?output=csv",
+  FORM_URL: "https://forms.gle/aXK8mYA4FTLrX2rW7",
+  WHATSAPP_NUMBER: "905373420161"
 };
 
-const MOCK_CSV = `ID,Cinsiyet,Sehir,Ilce,Uzmanlik,Calisma_Sekli,Ozet,Tarih
-H-101,Kadın,İstanbul,Bağcılar,"Hafızlık, Tashih","Gündüzlü","8 yıllık tecrübe, hafızlık ve tashih derslerinde deneyimli.",2026-11-20
-H-102,Erkek,Ankara,Keçiören,"Hafızlık","Yatılı","Yatılı hafızlık kurslarında 12 yıl görev yaptı. Disiplinli ve sabırlı.",2026-11-22
-H-103,Kadın,Konya,Selçuklu,"4-6 Yaş, Elif-Ba","Gündüzlü","Okul öncesi çocuklara Kur'an eğitimi, oyunla öğretim.",2026-11-25
-H-104,Erkek,Bursa,Osmangazi,"Arapça, Tecvid","Fark etmez","İlahiyat mezunu. Arapça ve tecvid dersleri, esnek çalışma.",2026-11-26
-H-105,Kadın,İzmir,Buca,"Arapça, Hafızlık","Yatılı","Kız yatılı kurslarında 5 yıl tecrübe, Arapça alt yapısı güçlü.",2026-11-28
-H-106,Erkek,İstanbul,Esenyurt,"Tecvid, Gençler","Gündüzlü","Genç ve yetişkin gruplara tecvid, akıcı okuma dersleri.",2026-12-01
-H-107,Kadın,Gaziantep,Şahinbey,"4-6 Yaş, Hafızlık","Fark etmez","Çocuklarla çalışmaya yatkın, hafızlık hazırlık grupları deneyimi var.",2026-12-03
-H-108,Erkek,Kayseri,Melikgazi,"Hafızlık, Arapça","Yatılı","Hafız, 10 yıllık görev. Yatılı kurumda kalmaya uygun.",2026-12-05`;
+const MOCK_CSV = `ID,Ad,Cinsiyet,Sehir,Ilce,Uzmanlik,Calisma_Sekli,Ozet,Tarih
+H-101,Ayşe Kaya,Kadın,İstanbul,Bağcılar,"Hafızlık, Tashih-i Huruf",Gündüzlü,"İlahiyat mezunu, 7 yıldır kız hafızlık sınıflarında görev yapıyorum. Özellikle yeni başlayan gruplarda takip ve ezber disiplini konusunda tecrübeliyim.",2026-12-06
+H-102,Mehmet Demir,Erkek,Ankara,Keçiören,"Hafızlık, Tecvid",Yatılı,"Hafızım, 11 yıldır yatılı erkek Kur'an kurslarında hocalık yaptım. İcazetli, öğrenci rehberliği ve akşam etüt takibine uygunum.",2026-12-05
+H-103,Zeynep Arslan,Kadın,Konya,Selçuklu,"4-6 Yaş, Elif-Ba",Gündüzlü,"Çocuk gelişimi ön lisans + DİB 4-6 yaş sertifikam var. 4 yıldır okul öncesi gruplara oyun ve etkinlik destekli Kur'an eğitimi veriyorum.",2026-12-04
+H-104,Ahmet Yılmaz,Erkek,Bursa,Osmangazi,"Arapça, Tecvid, Gençler",Fark etmez,"İlahiyat ve Arapça hazırlık mezunuyum. Ortaokul-lise gençlik gruplarına Arapça, yüzüne okuma ve temel dini bilgiler dersleri veriyorum.",2026-12-03
+H-105,Fatma Çelik,Kadın,İzmir,Buca,"Hafızlık, Arapça",Yatılı,"Kız yatılı kurslarında 6 yıl belletmenlik ve hafızlık hocalığı yaptım. Yatılı kalmaya engelim yok, uzun vadeli görev arıyorum.",2026-12-01
+H-106,Ömer Faruk Aydın,Erkek,İstanbul,Esenyurt,"Tecvid, Yetişkinler, Elif-Ba",Gündüzlü,"Akşam ve hafta sonu dahil yetişkin gruplara sıfırdan Elif-Ba, tecvid ve mahreç dersleri veriyorum. 5 yıl fahri öğreticilik tecrübem var.",2026-11-29
+H-107,Hatice Şahin,Kadın,Gaziantep,Şahinbey,"4-6 Yaş, Hafızlık Hazırlık",Fark etmez,"5 yıllık tecrübe. Çocuklarla iletişimi güçlü, veli takibi düzenli. Hafızlık hazırlık ve 4-6 yaş sınıflarında çalışabilirim.",2026-11-27
+H-108,İbrahim Koç,Erkek,Kayseri,Melikgazi,"Hafızlık, Tashih-i Huruf, Arapça",Yatılı,"14 yıllık yatılı kurs tecrübesi. Aşere-Takrib eğitimi aldım; hafızlık tamamlama ve tashih-i huruf gruplarında görev alabilirim.",2026-11-25`;
 
 const $ = id => document.getElementById(id);
 let DATA = [];
@@ -77,18 +77,30 @@ const idLabel = id => "#" + id.replace(/^#/, "");
 
 function card(h) {
   const c = el("article", "card");
+  if (h.Cinsiyet) c.dataset.gender = h.Cinsiyet;
+
   const head = el("div", "head");
-  head.append(el("span", "code", idLabel(h.ID)), el("span", "date", fmtDate(h.Tarih)));
-  const tags = el("div", "tags");
-  if (h.Cinsiyet) tags.append(el("span", "tag", h.Cinsiyet));
-  if (h.Calisma_Sekli) tags.append(el("span", "tag", h.Calisma_Sekli));
+  const identity = el("div", "identity");
+  identity.append(el("span", "gdot"));
+  if (h.Ad) identity.append(el("span", "name", h.Ad));
+  identity.append(el("span", "code", idLabel(h.ID)));
+  head.append(identity, el("span", "date", fmtDate(h.Tarih)));
+
+  const meta = el("div", "meta");
+  meta.append(el("span", "loc", `${h.Sehir} / ${h.Ilce}`));
+  if (h.Cinsiyet) meta.append(el("span", "tag", h.Cinsiyet));
+  if (h.Calisma_Sekli) meta.append(el("span", "tag", h.Calisma_Sekli));
+
   const skills = el("div", "skills");
   h.Uzmanlik.split(/[,;]/).map(s => s.trim()).filter(Boolean)
     .forEach(s => skills.append(el("span", "pill", s)));
+
   const a = el("a", "wa", "WhatsApp ile İletişim Talep Et");
   a.target = "_blank"; a.rel = "noopener";
-  a.href = waLink(`Merhaba, ${idLabel(h.ID)} kodlu hoca profili (${h.Sehir}/${h.Ilce} - ${h.Uzmanlik}) ile görüşmek istiyoruz. Kurumumuz: `);
-  c.append(head, tags, el("div", "loc", `${h.Sehir} / ${h.Ilce}`), skills, el("p", "sum", h.Ozet), a);
+  const who = h.Ad ? `${idLabel(h.ID)} (${h.Ad})` : `${idLabel(h.ID)} kodlu`;
+  a.href = waLink(`Merhaba, ${who} hoca profili (${h.Sehir}/${h.Ilce} - ${h.Uzmanlik}) ile görüşmek istiyoruz. Kurumumuz: `);
+
+  c.append(head, meta, skills, el("p", "sum", h.Ozet), a);
   return c;
 }
 
@@ -100,17 +112,29 @@ function render() {
     (!g || h.Cinsiyet === g) &&
     (!city || h.Sehir === city) &&
     (!mode || h.Calisma_Sekli === mode) &&
-    (!q || norm(`${h.Ilce} ${h.Uzmanlik} ${h.Ozet}`).includes(q))
+    (!q || norm(`${h.Ad || ""} ${h.Ilce} ${h.Uzmanlik} ${h.Ozet}`).includes(q))
   ).sort((a, b) => (b.Tarih || "").localeCompare(a.Tarih || ""));
-  const list = $("list");
-  list.replaceChildren(...res.map(card));
+  $("list").replaceChildren(...res.map(card));
   $("empty").hidden = res.length > 0;
   $("count").textContent = `${res.length} hoca listeleniyor`;
 }
 
+function setupPWA() {
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  $("pwaBtn").addEventListener("click", async () => {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; }
+    else $("pwaDialog").showModal();
+  });
+  $("pwaClose").addEventListener("click", () => $("pwaDialog").close());
+  $("pwaDialog").addEventListener("click", e => { if (e.target === $("pwaDialog")) $("pwaDialog").close(); });
+}
+
 (async function init() {
   $("fab").href = CONFIG.FORM_URL;
+  $("heroForm").href = CONFIG.FORM_URL;
   $("manage").href = waLink("Merhaba, hoca kaydımı güncellemek/kaldırmak istiyorum. Kod (varsa): ");
+  setupPWA();
   DATA = await loadData();
   const cities = [...new Set(DATA.map(h => h.Sehir).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
   $("fCity").append(...cities.map(c => { const o = el("option", "", c); o.value = c; return o; }));
