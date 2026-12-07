@@ -6,58 +6,58 @@
 <meta name="theme-color" content="#090d12">
 <meta name="description" content="Kur'an kurslarında hocalıktan belletmenliğe, aşçılıktan temizliğe görev almak isteyen kardeşlerimizin buluşma noktası.">
 <title>Kur'an Kurslarına İstihdam — Görev Almak İsteyenler</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="hero-wrap">
   <nav class="topbar" aria-label="Üst bar">
     <span class="brand"><span class="brand-dot"></span>Kurs İstihdam</span>
-    <button id="pwaBtn" class="btn-ghost" type="button">Ana Ekrana Ekle</button>
+    <div class="top-actions">
+      <button id="pwaBtn" class="btn-ghost" type="button">Ana Ekrana Ekle</button>
+      <a id="topForm" class="btn-top-cta" href="#" target="_blank" rel="noopener">+ Kayıt Ol</a>
+    </div>
   </nav>
 
   <header class="hero">
     <span class="eyebrow">Kur'an Kursları İçin Dayanışma</span>
     <h1>Kursunuzda gönülden çalışacak ekip arkadaşınızı bulun.</h1>
-    <p class="lead">Hafızlık hocasından belletmene, aşçıdan temizlik görevlisine kadar Kur'an kurslarında hizmet etmek isteyen kardeşlerimiz burada. İnceleyin, beğendiğiniz profil için WhatsApp'tan bize yazın; gerisini biz halledelim.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#liste">Profillere Bak</a>
-      <a id="heroForm" class="btn-secondary" href="#" target="_blank" rel="noopener">+ Kayıt Ol</a>
-    </div>
-    <ol class="steps" aria-label="Nasıl işliyor">
-      <li><strong>1. Bak &amp; Seç</strong><span>Şehir, görev alanı ve çalışma düzenine göre filtrele.</span></li>
-      <li><strong>2. Bize Yaz</strong><span>WhatsApp'tan tek tıkla ilgilendiğin kodu gönder.</span></li>
-      <li><strong>3. Tanışın</strong><span>Karşılıklı onay olunca doğrudan görüşmeye başlayın.</span></li>
-    </ol>
+    <p class="lead">Hafızlık hocasından belletmene, aşçıdan temizlik görevlisine kadar Kur'an kurslarında hizmet etmek isteyen kardeşlerimiz burada.</p>
+
+    <section class="search-panel" aria-label="Arama ve filtreler">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="Ne arıyorsunuz? (örn: hafızlık, aşçı, belletmen, İstanbul…)" aria-label="Ara">
+      </div>
+      <div class="filter-row">
+        <select id="fCat" aria-label="Görev alanı">
+          <option value="">Görev Alanı: Tümü</option>
+          <option value="Hocalık">Hocalık &amp; Eğitim</option>
+          <option value="İdare">Belletmen &amp; İdare</option>
+          <option value="Mutfak">Mutfak &amp; Temizlik</option>
+          <option value="Destek">Şoför, Teknik &amp; Diğer</option>
+        </select>
+        <select id="fCity" aria-label="Şehir"><option value="">Şehir: Tümü</option></select>
+        <select id="fGender" aria-label="Cinsiyet">
+          <option value="">Cinsiyet: Tümü</option>
+          <option value="Erkek">Erkek</option>
+          <option value="Kadın">Kadın</option>
+        </select>
+        <select id="fMode" aria-label="Çalışma şekli">
+          <option value="">Çalışma: Tümü</option>
+          <option value="Yatılı">Yatılı</option>
+          <option value="Gündüzlü">Gündüzlü</option>
+          <option value="Fark etmez">Fark etmez</option>
+        </select>
+      </div>
+    </section>
   </header>
 </div>
 
 <main id="liste">
-  <section class="filters" aria-label="Filtreler">
-    <div id="cats" class="cats" role="tablist" aria-label="Görev kategorisi">
-      <button type="button" class="cat active" data-cat="">Tümü</button>
-      <button type="button" class="cat" data-cat="Hocalık">Hocalık &amp; Eğitim</button>
-      <button type="button" class="cat" data-cat="İdare">Belletmen &amp; İdare</button>
-      <button type="button" class="cat" data-cat="Mutfak">Mutfak &amp; Temizlik</button>
-      <button type="button" class="cat" data-cat="Destek">Şoför, Teknik &amp; Diğer</button>
-    </div>
-
-    <input id="q" type="search" placeholder="Ara: isim, ilçe, görev alanı (hafızlık, aşçı, belletmen…)" aria-label="Ara">
-    <div class="row">
-      <select id="fGender" aria-label="Cinsiyet">
-        <option value="">Cinsiyet: Tümü</option>
-        <option value="Erkek">Erkek</option>
-        <option value="Kadın">Kadın</option>
-      </select>
-      <select id="fCity" aria-label="Şehir"><option value="">Şehir: Tümü</option></select>
-      <select id="fMode" aria-label="Çalışma şekli">
-        <option value="">Çalışma: Tümü</option>
-        <option value="Yatılı">Yatılı</option>
-        <option value="Gündüzlü">Gündüzlü</option>
-        <option value="Fark etmez">Fark etmez</option>
-      </select>
-    </div>
+  <div class="list-bar">
     <p id="count" class="count" aria-live="polite"></p>
-  </section>
+    <button id="resetBtn" class="btn-reset" type="button" hidden>Filtreleri temizle</button>
+  </div>
 
   <section id="list" class="list"></section>
   <div id="empty" class="empty" hidden>
@@ -86,6 +86,6 @@
   </ol>
 </dialog>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -45,7 +45,6 @@ const CAT_KEYS = {
 
 const $ = id => document.getElementById(id);
 let DATA = [];
-let activeCat = "";
 
 function parseCSV(text) {
   text = text.replace(/^\uFEFF/, "");
@@ -141,9 +140,9 @@ function card(h) {
 }
 
 function render() {
-  const q = norm($("q").value.trim()), g = $("fGender").value, city = $("fCity").value, mode = $("fMode").value;
+  const q = norm($("q").value.trim()), cat = $("fCat").value, g = $("fGender").value, city = $("fCity").value, mode = $("fMode").value;
   const res = DATA.filter(h =>
-    matchCat(h, activeCat) &&
+    matchCat(h, cat) &&
     (!g || h.Cinsiyet === g) &&
     (!city || h.Sehir === city) &&
     (!mode || h.Calisma_Sekli === mode) &&
@@ -152,6 +151,7 @@ function render() {
   $("list").replaceChildren(...res.map(card));
   $("empty").hidden = res.length > 0;
   $("count").textContent = `${res.length} kişi listeleniyor`;
+  $("resetBtn").hidden = !(q || cat || g || city || mode);
 }
 
 function setupPWA() {
@@ -167,19 +167,14 @@ function setupPWA() {
 
 (async function init() {
   $("fab").href = CONFIG.FORM_URL;
-  $("heroForm").href = CONFIG.FORM_URL;
+  $("topForm").href = CONFIG.FORM_URL;
   $("manage").href = waLink("Selamün aleyküm, kaydımı güncellemek veya kaldırmak istiyorum. Kod (varsa): ");
   setupPWA();
-  $("cats").addEventListener("click", e => {
-    const btn = e.target.closest(".cat");
-    if (!btn) return;
-    activeCat = btn.dataset.cat;
-    $("cats").querySelectorAll(".cat").forEach(b => b.classList.toggle("active", b === btn));
-    render();
-  });
   DATA = await loadData();
   const cities = [...new Set(DATA.map(h => h.Sehir).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
   $("fCity").append(...cities.map(c => { const o = el("option", "", c); o.value = c; return o; }));
-  ["q", "fGender", "fCity", "fMode"].forEach(id => $(id).addEventListener("input", render));
+  const fields = ["q", "fCat", "fGender", "fCity", "fMode"];
+  fields.forEach(id => $(id).addEventListener("input", render));
+  $("resetBtn").addEventListener("click", () => { fields.forEach(id => $(id).value = ""); render(); });
   render();
 })();
