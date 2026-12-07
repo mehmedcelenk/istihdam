@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="Kur'an kursları için anonim hoca havuzu. Hocaların iletişim bilgileri gizli tutulur.">
+<title>Anonim Hoca Havuzu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Anonim Hoca Havuzu</h1>
+  <p>Kur'an kursları için hoca profilleri. Kimlik ve iletişim bilgileri gizlidir; uygun profili seçip bize iletişim talebi gönderin.</p>
+</header>
+
+<main>
+  <section class="filters" aria-label="Filtreler">
+    <input id="q" type="search" placeholder="Ara: ilçe, uzmanlık, özet…" aria-label="Ara">
+    <div class="row">
+      <select id="fGender" aria-label="Cinsiyet">
+        <option value="">Cinsiyet: Tümü</option>
+        <option value="Erkek">Erkek</option>
+        <option value="Kadın">Kadın</option>
+      </select>
+      <select id="fCity" aria-label="Şehir"><option value="">Şehir: Tümü</option></select>
+      <select id="fMode" aria-label="Çalışma şekli">
+        <option value="">Çalışma: Tümü</option>
+        <option value="Yatılı">Yatılı</option>
+        <option value="Gündüzlü">Gündüzlü</option>
+        <option value="Fark etmez">Fark etmez</option>
+      </select>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <section id="list" class="list"></section>
+  <div id="empty" class="empty" hidden>
+    <strong>Sonuç bulunamadı</strong>
+    <p>Filtreleri değiştirmeyi veya aramayı temizlemeyi deneyin.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Hocaların iletişim bilgileri gizli tutulur, sadece karşılıklı onayla paylaşılır.</p>
+  <a id="manage" href="#" target="_blank" rel="noopener">Kaydımı Güncelle / Kaldır</a>
+</footer>
+
+<a id="fab" class="fab" href="#" target="_blank" rel="noopener">+ Hoca Kaydı Ekle</a>
+
+<script src="app.js"></script>
+</body>
+</html>
